@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NadVoucher - Manajemen Voucher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="top">
+        <div class="brand">
+            <div class="logo">📶</div>
+            NadVoucher
+        </div>
+        <span class="pill">● SIMULASI MANAJEMEN HOTSPOT</span>
+    </div>
+
+    <h1>Kelola Voucher Internet<br>Lebih Mudah & Teratur.</h1>
+    <p>Buat kode voucher, atur kuota dan masa aktif,
+       lalu pantau status pengguna dalam satu dashboard.</p>
+</header>
+
+<main class="wrap">
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">🎟️</div>
+            <div><small>Total Voucher</small><strong id="total">0</strong></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🟢</div>
+            <div><small>Tersedia</small><strong id="available">0</strong></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🟠</div>
+            <div><small>Sudah Digunakan</small><strong id="used">0</strong></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">⏰</div>
+            <div><small>Kedaluwarsa</small><strong id="expired">0</strong></div>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="panel">
+            <h2>✨ Buat Voucher Baru</h2>
+            <p class="sub">Isi pengaturan voucher internet.</p>
+
+            <form id="voucherForm">
+
+                <label>Jumlah Voucher</label>
+                <input id="quantity" type="number"
+                       min="1" max="50" value="1" required>
+
+                <label>Kuota Internet</label>
+                <select id="quota">
+                    <option value="1 GB">1 GB</option>
+                    <option value="2 GB">2 GB</option>
+                    <option value="5 GB" selected>5 GB</option>
+                    <option value="10 GB">10 GB</option>
+                    <option value="Unlimited (simulasi)">Unlimited</option>
+                </select>
+
+                <label>Masa Aktif</label>
+                <select id="duration">
+                    <option value="1">1 Hari</option>
+                    <option value="3">3 Hari</option>
+                    <option value="7" selected>7 Hari</option>
+                    <option value="14">14 Hari</option>
+                    <option value="30">30 Hari</option>
+                </select>
+
+                <label>Kecepatan Internet</label>
+                <select id="speed">
+                    <option>2 Mbps</option>
+                    <option selected>5 Mbps</option>
+                    <option>10 Mbps</option>
+                    <option>20 Mbps</option>
+                </select>
+
+                <button class="btn primary" type="submit">
+                    + Buat Voucher Otomatis
+                </button>
+            </form>
+
+            <div class="note">
+                Aplikasi ini merupakan simulasi pengelolaan voucher
+                dan belum terhubung langsung dengan MikroTik.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Daftar Voucher</h2>
+            <p class="sub">Pantau kode dan status voucher.</p>
+
+            <div class="toolbar">
+                <input id="search" placeholder="🔎 Cari kode voucher...">
+
+                <div class="toolbar-actions">
+                    <select id="filter">
+                        <option value="all">Semua Status</option>
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Digunakan">Digunakan</option>
+                        <option value="Kedaluwarsa">Kedaluwarsa</option>
+                    </select>
+
+                    <button class="btn export" id="export">
+                        Unduh CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Voucher</th>
+                            <th>Kuota</th>
+                            <th>Masa Aktif</th>
+                            <th>Kecepatan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+
+            <div id="empty" class="empty">
+                🎫 Belum ada voucher. Buat voucher pertama Anda!
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
